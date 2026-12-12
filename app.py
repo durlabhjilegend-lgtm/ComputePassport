@@ -42,22 +42,29 @@ st.markdown("""
     border-left: 3px solid transparent; display: flex; align-items: center;
   }
   [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
-    background: #282249; border-left-color: #b8a8ff;
+    background: #173634; border-left-color: #69e0d3;
   }
   :is(button, a, input, [role="combobox"]):focus-visible,
   [role="radiogroup"] label:has(input:focus-visible) {
-    outline: 2px solid #b8a8ff; outline-offset: 2px;
+    outline: 2px solid #69e0d3; outline-offset: 2px;
   }
   [data-testid="stMetric"] {background: #141f30; border: 1px solid #25374e;
-    border-radius: 12px; padding: 16px;}
+    border-radius: 6px; padding: 18px;}
   [data-testid="stMetricValue"], [data-testid="stTable"] td {font-variant-numeric: tabular-nums;}
   [data-testid="stMetricValue"] {font-size: 26px; letter-spacing: -.025em; font-weight: 650;}
   [data-testid="stMetricValue"] > div {overflow-wrap: anywhere; white-space: normal;}
   .st-key-overview-payable [data-testid="stMetric"] {
-    background: #25213d; border-color: #514585; border-left: 4px solid #b8a8ff;
+    background: #102b2b; border-color: #28645e; border-left: 4px solid #69e0d3;
   }
   .st-key-overview-payable [data-testid="stMetricValue"] {font-size: 36px; line-height: 40px;}
-  .st-key-passport-summary {padding-left: 12px; border-left: 3px solid #b8a8ff;}
+  [data-testid="stMetric"] { transition: border-color .18s ease, background-color .18s ease; }
+  [data-testid="stMetric"]:hover { border-color: #39756e; background: #172b35; }
+  [data-testid="stSidebar"] [role="radiogroup"] label { transition: background-color .18s ease; }
+  [data-testid="stSidebar"] [role="radiogroup"] label:hover { background: #172d32; }
+  [data-testid="stMain"] h1 { font-weight: 700; }
+  [data-testid="stCodeBlock"], [data-testid="stJson"] { font-family: ui-monospace, monospace; }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: 0s !important; } }
+  .st-key-passport-summary {padding-left: 12px; border-left: 3px solid #69e0d3;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -97,8 +104,8 @@ def waterfall(report):
         measure=["absolute", "relative", "relative", "relative", "total"],
         text=[money(cents[0]), *(signed_money(amount) for amount in cents[1:-1]), money(cents[-1])],
         textposition="outside", cliponaxis=False, textfont={"size": 12},
-        increasing={"marker": {"color": "#64e8bd"}}, decreasing={"marker": {"color": "#faad89"}},
-        totals={"marker": {"color": "#b8a8ff"}}, connector={"line": {"color": "#64748b", "dash": "dot"}},
+        increasing={"marker": {"color": "#64e8bd"}}, decreasing={"marker": {"color": "#f59d8a"}},
+        totals={"marker": {"color": "#69e0d3"}}, connector={"line": {"color": "#64748b", "dash": "dot"}},
         hovertemplate="%{x}<br>%{text}<extra></extra>",
     ))
     chart.update_layout(height=260, margin={"t": 12, "b": 42, "l": 8, "r": 8},
@@ -121,7 +128,7 @@ def usage_breakdown(report):
         labels=["Accepted from claim", "Recovered", "Rejected from claim"],
         values=[from_claim, recovered, rejected],
         hole=0.72, sort=False, direction="clockwise", textinfo="none",
-        marker={"colors": ["#b8a8ff", "#64e8bd", "#faad89"], "line": {"color": "#0b1220", "width": 2}},
+        marker={"colors": ["#69e0d3", "#64e8bd", "#f59d8a"], "line": {"color": "#0b1220", "width": 2}},
         hovertemplate="%{label}<br>%{value:,} GPU-hours · %{percent}<extra></extra>",
     ))
     chart.update_layout(
@@ -131,7 +138,7 @@ def usage_breakdown(report):
                       "x": 0.5, "y": 0.5, "font": {"size": 14}}],
     )
     st.plotly_chart(chart, width="stretch", config={"displayModeBar": False}, key="usage-donut")
-    st.markdown(f":violet[●] **{from_claim:,}** accepted from claim  \n"
+    st.markdown(f":blue[●] **{from_claim:,}** accepted from claim  \n"
                 f":green[●] **{recovered:,}** recovered  \n"
                 f":orange[●] **{rejected:,}** rejected from claim")
 
@@ -144,7 +151,7 @@ def financial_impact(report):
     extent = max(1, *(abs(amount) for amount in dollars)) * 1.45
     chart = go.Figure(go.Bar(
         x=dollars, y=["Buyer protection", "Provider recovery"], orientation="h",
-        marker_color=["#faad89", "#64e8bd"], width=0.52,
+        marker_color=["#f59d8a", "#64e8bd"], width=0.52,
         text=[signed_money(amount) for amount in impacts], textposition="outside", cliponaxis=False,
         hovertemplate="%{y}<br>%{text} USD<extra></extra>",
     ))
@@ -163,6 +170,7 @@ def overview(report, state, scenario):
     with heading:
         st.title("Usage analytics")
         st.caption(f"{SCENARIOS[scenario]} · {report['contract']['period']} · Simulated GPU usage")
+        st.write("Verify signed usage against contract terms before approved charges reach Stripe.")
         st.badge(stage(state), color="green" if state.get("payment_verified") else "gray")
     action.button("Open Integrity Lab", type="primary", on_click=st.session_state.update,
                   args=({"navigation": "Attack Simulator"},))
@@ -619,7 +627,8 @@ def computecloud(store):
 
 def main():
     with st.sidebar:
-        st.markdown("### ComputePassport")
+        st.markdown("### ◈ ComputePassport")
+        st.caption("COMPUTE VERIFICATION · SANDBOX")
         initial = 1 if (st.query_params.get("page") == "live-payment-demo" or "payment_demo" in st.query_params) else 0
         page = st.radio("Navigation", PAGES, index=initial, label_visibility="collapsed", key="navigation",
                         format_func=lambda item: PAGE_LABELS.get(item, item))
