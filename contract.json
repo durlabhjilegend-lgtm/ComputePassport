@@ -1,0 +1,14 @@
+{
+  "contract_id": "CP-DE-001",
+  "version": 1,
+  "provider": "Meridian GPU Cloud (fictional)",
+  "buyer": "Rheinwerk AI GmbH (fictional)",
+  "buyer_country": "DE",
+  "currency": "USD",
+  "rate_cents": 300,
+  "approved_region": "DE",
+  "dedicated_required": true,
+  "period": "2026-11",
+  "sla_breach_code": "availability-below-contract",
+  "sla_credit_cents": 60000
+}

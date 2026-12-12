@@ -1,0 +1,6 @@
+cryptography>=43
+pytest>=8,<10
+python-dotenv>=1,<2
+stripe>=12,<16
+streamlit>=1.55,<2
+plotly>=6,<7
