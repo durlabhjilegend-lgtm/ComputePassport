@@ -4,7 +4,7 @@ ComputePassport verifies which infrastructure usage is contractually billable be
 
 ## Hosted demo
 
-The public demo runs the reconciliation fixtures, Integrity Lab, measured CPU workload, and Audit Passport export. Stripe sandbox checkout and previously saved invoices require credentials and state from a local setup. On Streamlit Community Cloud, use `app.py` as the entry point.
+The public demo runs the reconciliation fixtures, Integrity Lab, measured CPU workload, and Audit Passport export. Demo runs use temporary storage and can reset when the host restarts. Stripe sandbox checkout and previously saved invoices require credentials and state from a local setup. Vercel runs the ASGI entry point in `server.py`. On Streamlit Community Cloud, use `app.py` as the entry point.
 
 ## Run on Windows
 

@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 .streamlit/secrets.toml
+.vercel/
 .venv/
 __pycache__/
 .pytest_cache/
